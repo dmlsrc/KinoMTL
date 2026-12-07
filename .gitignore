@@ -1,0 +1,11 @@
+# Build directories, including generated Xcode projects (cmake -G Xcode -B build-xcode).
+/build*/
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+
+.DS_Store
+.rumdl_cache/
+# clangd's background index, which editors using clangd write at the project root.
+.cache/

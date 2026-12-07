@@ -1,0 +1,169 @@
+{
+  "options": [
+    {
+      "name": "model",
+      "type": "text",
+      "takes": "runs",
+      "default": "\"ltx2\"",
+      "variable": null,
+      "metavar": "NAME",
+      "help": "the model family: ltx2, KinoMTL's only"
+    },
+    {
+      "name": "output",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "suffixes": [
+        ".mp4",
+        ".m4a"
+      ],
+      "metavar": "PATH",
+      "help": "the MP4, or a text-to-audio run's M4A, a new file, never renamed",
+      "example": "\"renders/clip.mp4\""
+    },
+    {
+      "name": "output_dir",
+      "type": "path",
+      "takes": "runs",
+      "default": "\"outputs\"",
+      "metavar": "DIR",
+      "help": "a generated name's directory (default outputs)"
+    },
+    {
+      "name": "output_prefix",
+      "type": "text",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "metavar": "P",
+      "help": "a generated name's prefix, by default the run's generation, size, frames and seed, such as ltx25_1024x576x121_s42: DIR/PREFIX_YYYYMMDD_HHMMSS.mp4, then _2, _3 and on while that name is taken",
+      "example": "\"clip\""
+    },
+    {
+      "name": "save_run_log",
+      "type": "boolean",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "metavar": "",
+      "help": "STEM_run.json: the run's log, its configuration, phases, memory and outputs, rewritten as aborted when a signal ends the run"
+    },
+    {
+      "name": "save_console_log",
+      "type": "boolean",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "metavar": "",
+      "help": "STEM_console.log: the command, the lines shown on stderr and the report's DEBUG lines"
+    },
+    {
+      "name": "save_effective_config",
+      "type": "boolean",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "metavar": "",
+      "help": "STEM_config.toml: the run's effective configuration"
+    },
+    {
+      "name": "check_adapter_weights",
+      "type": "boolean",
+      "takes": "runs",
+      "default": "true",
+      "metavar": "",
+      "help": "check active fused adapter weights for finite values (default on)"
+    },
+    {
+      "name": "hf_home",
+      "type": "path",
+      "takes": "runs",
+      "default": "\"~/.cache/huggingface\"",
+      "expand_home": true,
+      "variable": "HF_HOME",
+      "metavar": "DIR",
+      "help": "the Hugging Face home (default HF_HOME, else ~/.cache/huggingface)"
+    },
+    {
+      "name": "verbose",
+      "type": "boolean",
+      "takes": "runs",
+      "default": "false",
+      "metavar": "",
+      "help": "also show the DEBUG lines, the report among them"
+    },
+    {
+      "name": "quiet",
+      "type": "boolean",
+      "takes": "runs",
+      "default": "false",
+      "metavar": "",
+      "help": "show nothing on stderr (wins over --verbose)"
+    },
+    {
+      "name": "unknown_keys",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"error\"",
+      "choices": [
+        "error",
+        "warn"
+      ],
+      "metavar": "MODE",
+      "help": "error (the default), which refuses a configuration file's key or a KINOMTL_ variable that names no option, or warn, which skips it with a warning; a flag, a --set name or a record's member that names none is refused either way",
+      "example": "\"warn\""
+    },
+    {
+      "name": "json",
+      "type": "boolean",
+      "takes": "one value",
+      "default": "false",
+      "value": "false",
+      "reason": "KinoMTL prints no JSON"
+    },
+    {
+      "name": "profile_signposts",
+      "type": "boolean",
+      "takes": "planned",
+      "default": "false"
+    },
+    {
+      "name": "profile_signpost_log",
+      "type": "path",
+      "takes": "planned",
+      "default": null,
+      "nullable": true,
+      "expand_home": true
+    },
+    {
+      "name": "dry_run",
+      "type": "boolean",
+      "takes": "runs",
+      "default": "false",
+      "locked_at_restart": "A saved-stage restart executes a generation stage, so resource-only dry-run stays false.",
+      "metavar": "",
+      "help": "list the model files a run would take, a missing one marked, and stop; as a resource-only run, it takes no prompt"
+    },
+    {
+      "name": "restart",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "metavar": "RUN",
+      "help": "restart a saved run from one of its stages: its STEM_run.json, whose configuration is the restart's lowest layer but the environment, and whose stations it reads",
+      "example": "\"renders/clip_run.json\""
+    },
+    {
+      "name": "output_suffix",
+      "type": "text",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "metavar": "S",
+      "help": "_S after the prefix, before the time",
+      "example": "\"take2\""
+    }
+  ]
+}

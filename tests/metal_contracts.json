@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "libraries": {
+    "adapter_fusion": {
+      "kinomtl_adapter_check": ["adapter_fusion"],
+      "kinomtl_adapter_fusion": ["adapter_fusion"]
+    },
+    "attention": {
+      "dense_attention_128": ["attention"],
+      "dense_attention_64": ["attention"],
+      "dense_attention_expand_key_biases": ["attention"],
+      "dense_attention_query_key_biases_128": ["attention"],
+      "dense_attention_query_key_biases_64": ["attention"]
+    },
+    "group_norm": {
+      "group_norm_apply": ["group_norm"],
+      "group_norm_finalize": ["group_norm"],
+      "group_norm_partials": ["group_norm"]
+    },
+    "hdr": {
+      "kinomtl_hdr_exr": ["hdr"],
+      "kinomtl_hdr_hlg": ["hdr"],
+      "kinomtl_hdr_pq": ["hdr"]
+    },
+    "image": {
+      "kinomtl_image_in": ["image"],
+      "kinomtl_image_in_exr": ["image"],
+      "kinomtl_reference_in": ["image", "video_reader"],
+      "kinomtl_reference_lanczos_horizontal": ["image"],
+      "kinomtl_reference_lanczos_vertical": ["image"]
+    },
+    "ltx2_adain": {
+      "ltx_adain_finalize": ["latent_adain"],
+      "ltx_adain_partials": ["latent_adain"],
+      "ltx_adain_partials_f32": ["latent_adain", "anchored_adain"],
+      "ltx_adain_region_levels": ["latent_adain", "generate_refiner"],
+      "ltx_adain_restyle": ["latent_adain"],
+      "ltx_adain_restyle_map": ["anchored_adain"],
+      "ltx_adain_texture_energy": ["anchored_adain"],
+      "ltx_adain_texture_map": ["anchored_adain"],
+      "ltx_adain_texture_support": ["anchored_adain"],
+      "ltx_adain_texture_upsample": ["anchored_adain"]
+    },
+    "ltx2_coherence": {
+      "ltx_coherence_finalize": ["coherence", "transformer"],
+      "ltx_coherence_partials": ["coherence", "transformer"]
+    },
+    "ltx2_diffusion_decoder": {
+      "ltx_context_sharpen": ["diffusion_decoder"],
+      "ltx_qk_norm_rope": ["diffusion_decoder"]
+    },
+    "ltx2_duration": {
+      "kinomtl_duration_add_rows": ["duration_head"],
+      "kinomtl_duration_pool": ["duration_head"],
+      "kinomtl_duration_tail": ["duration_head"]
+    },
+    "ltx2_gemma": {
+      "gemma_attention": ["gemma"],
+      "gemma_features_f16": ["gemma"],
+      "gemma_features_f32": ["gemma"],
+      "gemma_inverse_rms_f16": ["gemma"],
+      "gemma_inverse_rms_f32": ["gemma"],
+      "gemma_norm_f16_f16": ["gemma"],
+      "gemma_norm_f32_f16": ["gemma"],
+      "gemma_norm_f32_f32": ["gemma"],
+      "gemma_residual_norm_f16": ["gemma"],
+      "gemma_residual_norm_f32": ["gemma"]
+    },
+    "ltx2_layer_tap": {
+      "ltx_layer_tap_gather": ["layer_tap"]
+    },
+    "ltx2_modulation": {
+      "ltx_head_gate": ["modulation"],
+      "ltx_keyframe_marker_f16": ["modulation"],
+      "ltx_keyframe_marker_f32": ["modulation"],
+      "ltx_modulate": ["modulation"],
+      "ltx_modulate_f32": ["modulation"],
+      "ltx_modulation_rows_float": ["modulation"],
+      "ltx_modulation_rows_half": ["modulation"]
+    },
+    "ltx2_rank26": {
+      "kinomtl_rank26_combine_gelu_forms": ["rank26"],
+      "kinomtl_rank26_combine_out": ["rank26"],
+      "kinomtl_rank26_combine_out_f32": ["rank26"],
+      "kinomtl_rank26_left_forms": ["rank26"],
+      "kinomtl_rank26_weight_forms": ["rank26"]
+    },
+    "ltx2_rank26_projection": {
+      "kinomtl_r26p_combine_012": ["rank26_projection"],
+      "kinomtl_r26p_combine_102": ["rank26_projection"],
+      "kinomtl_r26p_combine_120": ["rank26_projection"],
+      "kinomtl_r26p_combine_f32_012": ["rank26_projection"],
+      "kinomtl_r26p_combine_f32_102": ["rank26_projection"],
+      "kinomtl_r26p_combine_f32_120": ["rank26_projection"],
+      "kinomtl_r26p_left_forms_012": ["rank26_projection"],
+      "kinomtl_r26p_left_forms_102": ["rank26_projection"],
+      "kinomtl_r26p_left_forms_120": ["rank26_projection"],
+      "kinomtl_r26p_weight_forms_012": ["rank26_projection"],
+      "kinomtl_r26p_weight_forms_102": ["rank26_projection"],
+      "kinomtl_r26p_weight_forms_120": ["rank26_projection"]
+    },
+    "ltx2_seam": {
+      "ltx_seam_crossfade": ["chunks"],
+      "ltx_seam_keep_exposure": ["chunks"]
+    },
+    "ltx2_vae": {
+      "ltx_audio_latent_in_bf16": ["audio_decoder"],
+      "ltx_audio_latent_in_f16": ["vae"],
+      "ltx_audio_latent_in_f32": ["vae"],
+      "ltx_audio_latent_out": ["audio_encoder", "vae"],
+      "ltx_upsample_phases_bf16": ["vae", "audio_decoder"],
+      "ltx_upsample_phases_f16": ["vae"],
+      "ltx_upsample_phases_f32": ["vae"],
+      "ltx_vae_blend_frames": ["diffusion_video_decoder", "vae"],
+      "ltx_vae_latent_in_bf16": ["vae"],
+      "ltx_vae_latent_in_f16": ["vae"],
+      "ltx_vae_latent_in_f32": ["vae"],
+      "ltx_vae_latent_out": ["vae"],
+      "ltx_vae_place_tile": ["diffusion_video_decoder"],
+      "ltx_vae_space_to_depth_mean": ["conv_video_encoder"],
+      "ltx_vae_space_to_depth_mean_f32": ["conv_video_encoder"]
+    },
+    "ltx2_vocoder": {
+      "kinomtl_vocoder_deinterleave": ["vocoder_kernels"],
+      "kinomtl_vocoder_finish_f16": ["vocoder_kernels"],
+      "kinomtl_vocoder_finish_f32": ["vocoder_kernels"],
+      "kinomtl_vocoder_magnitude": ["vocoder_kernels"],
+      "kinomtl_vocoder_snake_f16_f16": ["vocoder_kernels"],
+      "kinomtl_vocoder_snake_f16_f32": ["vocoder_kernels"],
+      "kinomtl_vocoder_snake_f32_f16": ["vocoder_kernels"],
+      "kinomtl_vocoder_snake_f32_f32": ["vocoder_kernels"]
+    },
+    "neighborhood_attention": {
+      "neighborhood_attention_patches": ["neighborhood_attention"],
+      "neighborhood_attention_runs": ["neighborhood_attention"]
+    },
+    "noise": {
+      "kinomtl_mlx_normal_bf16_f16": ["noise"],
+      "kinomtl_mlx_normal_bf16_f32": ["noise"],
+      "kinomtl_mlx_normal_f16_f16": ["noise"],
+      "kinomtl_mlx_normal_f16_f32": ["noise"],
+      "kinomtl_torch_mps_normal_f16": ["noise"],
+      "kinomtl_torch_mps_normal_f32": ["noise"]
+    },
+    "product": {
+      "kinomtl_product_f16_f16_f16": ["conv1d", "product", "transformer"],
+      "kinomtl_product_f16_f16_f32": ["conv1d", "transformer"],
+      "kinomtl_product_f16_f32_f32": ["conv1d", "vocoder"],
+      "kinomtl_product_f32_f16_f16": ["conv1d", "vocoder"],
+      "kinomtl_product_f32_f16_f32": ["conv1d"],
+      "kinomtl_product_f32_f32_f32": ["adapter_fusion", "conv1d", "product"],
+      "kinomtl_product_placed_f16_f16_f16": ["diffusion_video_decoder", "linear"],
+      "kinomtl_product_weights_bf16_f16": ["conv1d", "linear", "transformer"],
+      "kinomtl_product_weights_bf16_f32": ["adapter_fusion", "product", "transformer"],
+      "kinomtl_product_weights_f16_f16": ["adapter_fusion", "rank26"],
+      "kinomtl_product_weights_f16_f32": ["adapter_fusion", "rank26"],
+      "kinomtl_product_weights_f32_f16": ["adapter_fusion", "adapter_runtime"],
+      "kinomtl_product_weights_f32_f32": ["adapter_fusion", "transformer"],
+      "kinomtl_product_weights_f8_e4m3_f16": ["product", "streamed_bind", "transformer_weights"],
+      "kinomtl_product_weights_f8_e5m2_f16": ["product", "streamed_bind", "transformer_weights"],
+      "kinomtl_product_weights_f8_e4m3_f32": ["adapter_fusion", "product"],
+      "kinomtl_product_weights_f8_e5m2_f32": ["adapter_fusion", "product"],
+      "kinomtl_product_weights_transposed_bf16_f16": ["linear", "product", "transformer"],
+      "kinomtl_product_weights_transposed_bf16_f32": ["product"],
+      "kinomtl_product_weights_transposed_f16_f16": ["product"],
+      "kinomtl_product_weights_transposed_f16_f32": ["product"],
+      "kinomtl_product_weights_transposed_f32_f16": ["product"],
+      "kinomtl_product_weights_transposed_f32_f32": ["product"],
+      "kinomtl_product_weights_transposed_f8_e4m3_f16": ["product", "streamed_bind",
+                                                         "transformer_weights"],
+      "kinomtl_product_weights_transposed_f8_e5m2_f16": ["product"],
+      "kinomtl_product_weights_transposed_f8_e4m3_f32": ["product"],
+      "kinomtl_product_weights_transposed_f8_e5m2_f32": ["product"]
+    },
+    "profile": {
+      "kinomtl_profile_lead": ["library", "timing"]
+    },
+    "rms_norm": {
+      "rms_norm_weighted_fp32_opmath_half": ["residency", "rms_norm"],
+      "rms_norm_weighted_rows_half": ["rms_norm"]
+    },
+    "rope": {
+      "rms_norm_rope": ["rope"]
+    },
+    "sampler": {
+      "noise_latent_f16": ["sampler"],
+      "noise_latent_f32": ["sampler"],
+      "sampler_step_f16": ["sampler"],
+      "sampler_step_f32": ["sampler"]
+    },
+    "sparse_attention": {
+      "morton_order": ["sparse_attention"],
+      "sparse_attention": ["sparse_attention"],
+      "sparse_attention_error_scores": ["sparse_attention"],
+      "sparse_attention_first_order_matrix": ["sparse_attention"],
+      "sparse_attention_first_order_product": ["sparse_attention"],
+      "sparse_attention_key_statistics": ["sparse_attention"],
+      "sparse_attention_merged_centroids": ["sparse_attention"],
+      "sparse_attention_prepare": ["sparse_attention"],
+      "sparse_attention_select": ["sparse_attention"],
+      "sparse_attention_threshold": ["sparse_attention"]
+    },
+    "spectrogram": {
+      "log_mel_f16": ["audio_encoder", "spectrogram"],
+      "log_mel_f32": ["spectrogram"],
+      "mel_filterbank_slaney": ["audio_encoder", "spectrogram"],
+      "resample_sinc_hann": ["audio_encoder", "spectrogram"]
+    },
+    "values": {
+      "kinomtl_values_fill_zero": ["product", "values", "vocoder"],
+      "kinomtl_values_first_nonfinite_f16": ["values"],
+      "kinomtl_values_first_nonfinite_f32": ["values"],
+      "kinomtl_values_map_bf16_f16": ["values"],
+      "kinomtl_values_map_bf16_f32": ["values"],
+      "kinomtl_values_map_f16_f16": ["values"],
+      "kinomtl_values_map_f16_f32": ["values"],
+      "kinomtl_values_map_f32_f16": ["values"],
+      "kinomtl_values_map_f32_f32": ["values"],
+      "kinomtl_values_silu_mul_f16": ["values"]
+    },
+    "winograd": {
+      "pixel_norm_silu": ["winograd"],
+      "pixel_norm_silu_f32": ["conv_video_encoder", "winograd"],
+      "winograd_filter_transform_bf16": ["winograd"],
+      "winograd_filter_transform_f16": ["winograd"],
+      "winograd_filter_transform_f32": ["audio_decoder", "vae"],
+      "winograd_input_transform_f16": ["winograd"],
+      "winograd_input_transform_f32": ["kernel_run"],
+      "winograd_output_transform": ["winograd"],
+      "winograd_output_transform_f32": ["conv_video_encoder", "winograd"],
+      "winograd_tap_sum_f16": ["winograd"],
+      "winograd_tap_sum_f32": ["kernel_run"]
+    },
+    "yuv": {
+      "kinomtl_rgb_to_x420": ["yuv"]
+    }
+  }
+}

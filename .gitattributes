@@ -1,0 +1,2 @@
+# tomllib's test files: their trailing whitespace is what some of them test.
+tests/engine/text/data/toml/** -whitespace

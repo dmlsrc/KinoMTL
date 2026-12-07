@@ -1,0 +1,2512 @@
+{
+  "model": "ltx2",
+  "stages": [
+    "stage-2",
+    "decode",
+    "audio",
+    "video"
+  ],
+  "layout": [
+    {
+      "group": "Model",
+      "options": [
+        "model"
+      ]
+    },
+    {
+      "group": "Generation",
+      "options": [
+        "prompt",
+        "prompt_file",
+        "prompt_unconditional",
+        "prompt_weights",
+        "text_conditioning",
+        "images",
+        "first_frame_mode",
+        "first_frame_marker",
+        "width",
+        "height",
+        "frames",
+        "duration",
+        "fps",
+        "seed",
+        "seeds",
+        "noise_stream",
+        "stages",
+        "draft",
+        "draft_adapter",
+        "draft_steps",
+        "draft_noise",
+        "draft_strength",
+        "draft_adapter_step_strengths",
+        "draft_adapter_sigma_window",
+        "refiner",
+        "refiner_adapter",
+        "refiner_steps",
+        "refiner_strength",
+        "refiner_adapter_step_strengths",
+        "refiner_adapter_sigma_window",
+        "refiner_text",
+        "refiner_text_conditioning",
+        "refiner_noise",
+        "refiner_audio",
+        "adain",
+        "adain_target",
+        "adain_offset",
+        "adain_spread",
+        "adain_guard",
+        "adain_region",
+        "adain_region_window",
+        "adain_region_saturation",
+        "adain_detail",
+        "adain_background",
+        "adain_fallback",
+        "draft_coherence",
+        "refiner_coherence",
+        "draft_coherence_sigma_window",
+        "refiner_coherence_sigma_window",
+        "coherence_frames",
+        "coherence_conditions",
+        "stage1_sampler",
+        "stage2_sampler",
+        "generate_audio",
+        "generate_video",
+        "generated_keyframes",
+        "auto_duration",
+        "auto_duration_min",
+        "auto_duration_max",
+        "stage1_sigmas",
+        "stage2_sigmas",
+        "stage1_sparse_attention",
+        "stage2_sparse_attention",
+        "stage1_dense_layers",
+        "stage2_dense_layers",
+        "sparse_attention_refinement",
+        "hdr",
+        "vae_sharpen",
+        "vae_sharpen_radius",
+        "adapters",
+        "hdr_reference",
+        "hdr_reference_strength",
+        "hdr_reference_fit",
+        "frozen_video",
+        "frozen_video_fit",
+        "frozen_audio",
+        "chunked",
+        "chunk_frames",
+        "chunk_carry_frames",
+        "chunk_blend_frames",
+        "chunk_decode",
+        "chunk_exposure",
+        "chunk_prompts",
+        "chunk_prompt_files",
+        "reference_image",
+        "reference_image_strength",
+        "reference_attention_bias",
+        "reference_video",
+        "reference_video_strength",
+        "reference_video_fit",
+        "reference_video_filter",
+        "reference_video_stage"
+      ]
+    },
+    {
+      "group": "VAE tiling",
+      "help": "the video decode's tiles",
+      "options": [
+        "vae_tiling",
+        "vae_temporal_tile_frames",
+        "vae_temporal_overlap_frames"
+      ]
+    },
+    {
+      "group": "Output",
+      "help": "the outputs and the sidecars beside STEM.mp4, each --NAME or --no-NAME, an unset one following --save-all-sidecars",
+      "options": [
+        "output",
+        "output_dir",
+        "output_prefix",
+        "output_suffix",
+        "encode_quality",
+        "audio_onset_trim",
+        "save_run_log",
+        "save_console_log",
+        "save_effective_config",
+        "save_audio_sidecar",
+        "save_hdr_heic_frames",
+        "save_vae_frames",
+        "save_latents",
+        "save_stage2_start",
+        "decode_intermediates",
+        "save_media_conditioning",
+        "save_text_conditioning",
+        "save_frames",
+        "save_all_sidecars"
+      ]
+    },
+    {
+      "group": "Model files",
+      "help": "the model files: each file named is the one used, and the rest come from --weights-path, or from the Hugging Face snapshot that the repository's refs/main names",
+      "options": [
+        "model_generation",
+        "weights_path",
+        "gemma_variant",
+        "spatial_upscaler_path",
+        "transformer_path",
+        "text_encoder_path",
+        "video_vae",
+        "video_vae_path",
+        "audio_vae_path",
+        "duration_head_path",
+        "refiner_path",
+        "rank26",
+        "stream_transformer"
+      ]
+    },
+    {
+      "group": "Settings",
+      "options": [
+        "check_adapter_weights",
+        "hf_home",
+        "verbose",
+        "quiet",
+        "unknown_keys",
+        "json",
+        "profile_signposts",
+        "profile_signpost_log",
+        "layer_tap",
+        "layer_tap_rows"
+      ]
+    },
+    {
+      "group": "Run",
+      "options": [
+        "dry_run"
+      ]
+    },
+    {
+      "group": "Restart",
+      "options": [
+        "restart",
+        "restart_from",
+        "latent_stage",
+        "restart_latents",
+        "stage2_start",
+        "stop_after"
+      ]
+    }
+  ],
+  "implications": [
+    {
+      "trigger": "save_all_sidecars",
+      "value": true,
+      "implies": [
+        {
+          "name": "save_run_log",
+          "value": true
+        },
+        {
+          "name": "save_console_log",
+          "value": true
+        },
+        {
+          "name": "save_effective_config",
+          "value": true
+        },
+        {
+          "name": "save_audio_sidecar",
+          "value": true
+        }
+      ]
+    },
+    {
+      "trigger": "stop_after",
+      "value": "stage-1",
+      "implies": [
+        {
+          "name": "save_latents",
+          "value": true
+        },
+        {
+          "name": "save_text_conditioning",
+          "value": true
+        },
+        {
+          "name": "save_run_log",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "name": "seed",
+      "type": "seed",
+      "takes": "runs",
+      "default": "42",
+      "minimum": 0.0,
+      "maximum": 1.8446744073709552e+19,
+      "stringify_large_int": true,
+      "drop_when_none": true,
+      "metavar": "S",
+      "help": "the seed, an unsigned 64-bit integer (default 42)"
+    },
+    {
+      "name": "seeds",
+      "type": "seeds",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "minimum": 0.0,
+      "maximum": 1.8446744073709552e+19,
+      "stringify_large_int": true,
+      "drop_when_none": true,
+      "metavar": "S,S,...",
+      "help": "several seeds, each its own run in turn with its seed in its outputs' names, sharing the text conditioning; one seed is seed, and a restart takes one",
+      "example": "[42, 43, 44]"
+    },
+    {
+      "name": "prompt_unconditional",
+      "type": "boolean",
+      "takes": "runs",
+      "default": "false",
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "",
+      "help": "the empty prompt, through the same encoding"
+    },
+    {
+      "name": "prompt_file",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "source_only": true,
+      "metavar": "PATH",
+      "help": "one complete prompt from a UTF-8 file, a BOM dropped, its ends stripped",
+      "example": "\"prompt.txt\""
+    },
+    {
+      "name": "prompt",
+      "type": "text",
+      "takes": "runs",
+      "default": "\"\"",
+      "strip": true,
+      "multiline": true,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "TEXT",
+      "help": "the prompt, whitespace stripped from both ends",
+      "starter": "'''\nDescribe your video here.\n'''"
+    },
+    {
+      "name": "prompt_weights",
+      "type": "boolean",
+      "takes": "runs",
+      "default": "false",
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "",
+      "help": "reads (TEXT:WEIGHT) in the prompt, the chunk prompts and a refiner's prompt as TEXT, its tokens' context rows weighted by WEIGHT in both streams' text attention, every block and step, (TEXT:WEIGHT:v) in the video's alone and (TEXT:WEIGHT:a) in the audio's: +3 strengthens the phrase, -4 weakens it, at most 128 either way, and a text station's weights apply; off, the default, parentheses are text"
+    },
+    {
+      "name": "width",
+      "type": "integer",
+      "takes": "runs",
+      "default": "1024",
+      "minimum": 1.0,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "audio": {
+          "mode": "locked",
+          "reason": "The saved latent holds the video at this value."
+        }
+      },
+      "metavar": "W",
+      "help": "the width, a multiple of 32 for one stage or 64 for two (default 1024)"
+    },
+    {
+      "name": "height",
+      "type": "integer",
+      "takes": "runs",
+      "default": "576",
+      "minimum": 1.0,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "audio": {
+          "mode": "locked",
+          "reason": "The saved latent holds the video at this value."
+        }
+      },
+      "metavar": "H",
+      "help": "the height, a multiple of 32 for one stage or 64 for two (default 576)"
+    },
+    {
+      "name": "frames",
+      "type": "integer",
+      "takes": "runs",
+      "default": "121",
+      "nullable": true,
+      "minimum": 1.0,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "audio": {
+          "mode": "locked",
+          "reason": "The saved latent holds the video at this value."
+        },
+        "video": {
+          "mode": "locked",
+          "reason": "The saved latent holds the audio at this value."
+        }
+      },
+      "metavar": "N",
+      "help": "the frames, 8k + 1 (default 121)"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "minimum": 0.0,
+      "exclusive_minimum": true,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "audio": {
+          "mode": "locked",
+          "reason": "The saved latent holds the video at this value."
+        },
+        "video": {
+          "mode": "locked",
+          "reason": "The saved latent holds the audio at this value."
+        }
+      },
+      "metavar": "SECONDS",
+      "help": "the length instead of the frames: the 8k + 1 frames that cover it at the frame rate",
+      "example": "5.0"
+    },
+    {
+      "name": "auto_duration",
+      "type": "boolean",
+      "takes": "runs",
+      "default": "false",
+      "source_only": true,
+      "metavar": "",
+      "help": "LTX-2.5's duration head chooses the frames, instead of frames or duration: the seconds it predicts for the prompt, within auto_duration_min and auto_duration_max, as 8k + 1 frames at the frame rate"
+    },
+    {
+      "name": "auto_duration_min",
+      "type": "number",
+      "takes": "runs",
+      "default": "1.0",
+      "minimum": 0.0,
+      "exclusive_minimum": true,
+      "restart": {
+        "stage-2": {
+          "mode": "ignored",
+          "reason": "The restart takes the frame count its run recorded."
+        },
+        "decode": {
+          "mode": "ignored",
+          "reason": "The restart takes the frame count its run recorded."
+        }
+      },
+      "metavar": "SECONDS",
+      "help": "the shortest an automatic duration takes, in seconds (default 1)"
+    },
+    {
+      "name": "auto_duration_max",
+      "type": "number",
+      "takes": "runs",
+      "default": "30.0",
+      "minimum": 0.0,
+      "exclusive_minimum": true,
+      "restart": {
+        "stage-2": {
+          "mode": "ignored",
+          "reason": "The restart takes the frame count its run recorded."
+        },
+        "decode": {
+          "mode": "ignored",
+          "reason": "The restart takes the frame count its run recorded."
+        }
+      },
+      "metavar": "SECONDS",
+      "help": "the longest an automatic duration takes, in seconds (default 30)"
+    },
+    {
+      "name": "fps",
+      "type": "number",
+      "takes": "runs",
+      "default": "24.0",
+      "minimum": 0.0,
+      "exclusive_minimum": true,
+      "fraction": true,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "audio": {
+          "mode": "locked",
+          "reason": "The saved latent holds the video at this value."
+        },
+        "video": {
+          "mode": "locked",
+          "reason": "The saved latent holds the audio at this value."
+        }
+      },
+      "metavar": "R",
+      "help": "the frame rate, a number greater than 0 such as 24 or 23.976, or a fraction such as 24000/1001 (default 24)"
+    },
+    {
+      "name": "noise_stream",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"mlx\"",
+      "choices": [
+        "mlx",
+        "torch-mps"
+      ],
+      "metavar": "B",
+      "help": "mlx (the default), MLX's keyed stream, drawn in BF16, or torch-mps, PyTorch 2.13.0's MPS stream"
+    },
+    {
+      "name": "stages",
+      "type": "integer",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "minimum": 1.0,
+      "maximum": 2.0,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latents fix the run's layout; a single-stage run's stage-2 restart runs two stages at twice its size."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents' size follows the run's layout."
+        }
+      },
+      "metavar": "N",
+      "help": "the denoising stages: 2 (the default, but for an LTX-2.5 HDR conversion's 1), stage 1 at half size, the latent upscaler and stage 2 at the output size; or 1, stage 1 alone at the output size, which --restart-from stage-2 refines at twice that size",
+      "example": "1"
+    },
+    {
+      "name": "stage1_sampler",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"auto\"",
+      "choices": [
+        "auto",
+        "deterministic",
+        "ancestral"
+      ],
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latent embodies the stage-1 sampler."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent embodies both stages' samplers."
+        }
+      },
+      "metavar": "S",
+      "help": "stage 1's sampler: auto (the default: ancestral where lvladikov's two-step adapter drafts, at --draft-steps 2 or --draft lv-2step, else deterministic for LTX-2.3 and ancestral for LTX-2.5), deterministic or ancestral"
+    },
+    {
+      "name": "stage2_sampler",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"auto\"",
+      "choices": [
+        "auto",
+        "deterministic",
+        "ancestral"
+      ],
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent embodies both stages' samplers."
+        }
+      },
+      "metavar": "S",
+      "help": "stage 2's sampler: auto (the default: deterministic in a one-step refine, else deterministic for LTX-2.3 and ancestral for LTX-2.5), deterministic or ancestral"
+    },
+    {
+      "name": "stage1_sigmas",
+      "type": "numbers",
+      "takes": "runs",
+      "default": "[]",
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "S,S,...",
+      "help": "stage 1's schedule: noise levels from 0 to 1, each below the one before and one more than its steps, such as 1,0.975,0.725,0.421875,0 (default: --draft-steps', the distilled schedule's 8 steps from 1 unless given)",
+      "example": "[1.0, 0.975, 0.725, 0.421875, 0.0]"
+    },
+    {
+      "name": "stage2_sigmas",
+      "type": "numbers",
+      "takes": "runs",
+      "default": "[]",
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies the stage-2 schedule."
+        }
+      },
+      "metavar": "S,S,...",
+      "help": "stage 2's schedule, as stage 1's; the upscaled latent is renoised to its first level (default: the distilled schedule, 3 steps from 0.909375, or a one-step refine's one step from --refiner-noise)",
+      "example": "[0.909375, 0.725, 0.421875, 0.0]"
+    },
+    {
+      "name": "draft",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"distilled\"",
+      "choices": [
+        "distilled",
+        "sol25-adapter",
+        "lv-2step"
+      ],
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latents already embody the draft."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents already embody the draft."
+        }
+      },
+      "metavar": "D",
+      "help": "stage 1's recipe: distilled (the default), the run's own transformer; sol25-adapter, the same transformer with the SoL adapter for LTX-2.5; or lv-2step, with lvladikov's two-step adapter on video and ancestral sampling at auto. The named recipe's adapter uses the high cutoff by default"
+    },
+    {
+      "name": "draft_adapter",
+      "type": "path",
+      "takes": "runs",
+      "default": "\"auto\"",
+      "expand_home": true,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latents already embody the draft."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents already embody the draft."
+        }
+      },
+      "metavar": "NAME|auto|SIZE|PATH",
+      "help": "a known adapter keyword such as sol25 on the distilled draft; or the file for the recipe's adapter or the two-step LV shortcut. Use auto for the largest cached size, a supported size such as 2gb for sol25-adapter, or a path containing / or ."
+    },
+    {
+      "name": "draft_steps",
+      "type": "integer",
+      "takes": "runs",
+      "default": "8",
+      "minimum": 2.0,
+      "maximum": 8.0,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latents already embody the draft."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents already embody the draft."
+        }
+      },
+      "metavar": "N",
+      "help": "stage 1's steps: 8 (the default), the distilled schedule; 4, 1,0.975,0.909375,0.725,0; or 2, 1,0.909375,0. On the distilled draft, two steps choose lv-2step on video with ancestral sampling at auto when the stage has no explicit adapter. --stage1-sigmas supplies a custom schedule",
+      "example": "4"
+    },
+    {
+      "name": "draft_noise",
+      "type": "choice_or_number",
+      "takes": "runs",
+      "default": "\"high\"",
+      "choices": [
+        "high",
+        "upper",
+        "mid",
+        "low"
+      ],
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "exclusive_minimum": true,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latents already embody the draft."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents already embody the draft."
+        }
+      },
+      "metavar": "LEVEL",
+      "help": "the draft adapter's cutoff. It joins on each step starting at this level or below. Use high (0.909375), upper (0.825), mid (0.725), low (0.5), or a number greater than 0 and at most 1 that includes at least one step. Named adapter recipes default to high. The direct selector and two-step shortcut default to every step",
+      "example": "\"upper\""
+    },
+    {
+      "name": "draft_strength",
+      "type": "number",
+      "takes": "runs",
+      "default": "1.0",
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latents already embody the draft."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents already embody the draft."
+        }
+      },
+      "metavar": "S",
+      "help": "the draft adapter's base strength (default 1)"
+    },
+    {
+      "name": "draft_adapter_step_strengths",
+      "type": "numbers",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latents already embody the draft adapter's strengths."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents already embody the draft adapter's strengths."
+        }
+      },
+      "metavar": "S,S,...",
+      "help": "one absolute strength for the draft adapter at each denoising step. Use a comma-separated list on the CLI or a numeric array in TOML. Choose one of this list, --draft-adapter-sigma-window, and --draft-noise per layer",
+      "example": "[0, 1]"
+    },
+    {
+      "name": "draft_adapter_sigma_window",
+      "type": "text",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latents already embody the draft adapter's strengths."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents already embody the draft adapter's strengths."
+        }
+      },
+      "metavar": "HIGH:LOW[@S],...",
+      "help": "inclusive bands of starting noise levels (sigmas) for the draft adapter. The first matching band uses its optional @S strength or the base strength. Steps outside the bands use zero",
+      "example": "\"0.975:0.909375\""
+    },
+    {
+      "name": "refiner",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"distilled\"",
+      "choices": [
+        "distilled",
+        "sol23",
+        "sol25",
+        "sol25-adapter",
+        "lv-1step"
+      ],
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies the refiner's stage 2."
+        }
+      },
+      "metavar": "R",
+      "help": "stage 2's recipe: distilled (the default), the run's own transformer; sol23 or sol25, NVIDIA's full one-step SoL transformers; sol25-adapter, the run's transformer with the SoL adapter for LTX-2.5; or lv-1step, with lvladikov's one-step adapter on video. One step defaults to deterministic sampling from --refiner-noise and freezes stage 1 audio. HDR accepts the adapter recipes with a warning and refuses the full SoL transformers"
+    },
+    {
+      "name": "refiner_adapter",
+      "type": "path",
+      "takes": "runs",
+      "default": "\"auto\"",
+      "expand_home": true,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies the refiner's stage 2."
+        }
+      },
+      "metavar": "NAME|auto|SIZE|PATH",
+      "help": "a known adapter keyword such as sol25 on the distilled refine; or the file for the recipe's adapter or the one-step LV shortcut. Use auto for the largest cached size, a supported size such as 2gb for sol25-adapter, or a path containing / or ."
+    },
+    {
+      "name": "refiner_steps",
+      "type": "choice_or_integer",
+      "takes": "runs",
+      "default": "\"auto\"",
+      "choices": [
+        "auto"
+      ],
+      "minimum": 1.0,
+      "maximum": 3.0,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies the refiner's stage 2."
+        }
+      },
+      "metavar": "N",
+      "help": "stage 2's steps: auto (the default) chooses 3 for distilled and 1 for the named recipes. Distilled and sol25-adapter also accept explicit 1 or 3. On the distilled refine, one step selects lv-1step on video when the stage has no explicit adapter",
+      "example": "1"
+    },
+    {
+      "name": "refiner_text",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"auto\"",
+      "choices": [
+        "auto",
+        "run"
+      ],
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies the refiner's stage 2."
+        }
+      },
+      "metavar": "T",
+      "help": "with a SoL refiner, its text: auto (the default), as its recipe encodes it, its generation's stock text, Gemma 3 with LTX-2.3's connectors for sol23 and Gemma 4 with LTX-2.5's for sol25: on a run of the other generation the prompt encoded a second time, on a run of its own the run's own; or run, the run's own text conditioning; --refiner-text-conditioning wins over both"
+    },
+    {
+      "name": "refiner_text_conditioning",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "expand_home": true,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies the refiner's stage 2."
+        }
+      },
+      "metavar": "STATION",
+      "help": "with a SoL refiner, a text station for the refiner's stage in place of the text --refiner-text selects",
+      "example": "\"renders/clip_text.safetensors\""
+    },
+    {
+      "name": "refiner_noise",
+      "type": "choice_or_number",
+      "takes": "runs",
+      "default": "\"auto\"",
+      "choices": [
+        "auto",
+        "high",
+        "upper",
+        "mid",
+        "low"
+      ],
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "exclusive_minimum": true,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies the refiner's stage 2."
+        }
+      },
+      "metavar": "LEVEL",
+      "help": "in a one-step refine, the noise level its step starts from, to 0: auto (the default), high for sol25-adapter, for lv-1step and for distilled in one step, and mid for sol23 and sol25; high 0.909375, upper 0.825, mid 0.725, low 0.5, or a number greater than 0 and at most 1; --stage2-sigmas gives a schedule of its own instead, and the two are not given together"
+    },
+    {
+      "name": "refiner_strength",
+      "type": "number",
+      "takes": "runs",
+      "default": "1.0",
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies the refiner's stage 2."
+        }
+      },
+      "metavar": "S",
+      "help": "the refine adapter's base strength (default 1)"
+    },
+    {
+      "name": "refiner_adapter_step_strengths",
+      "type": "numbers",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies the refine adapter's strengths."
+        }
+      },
+      "metavar": "S,S,...",
+      "help": "one absolute strength for the refine adapter at each denoising step. Use a comma-separated list on the CLI or a numeric array in TOML. Choose a list or --refiner-adapter-sigma-window per layer",
+      "example": "[0.8]"
+    },
+    {
+      "name": "refiner_adapter_sigma_window",
+      "type": "text",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies the refine adapter's strengths."
+        }
+      },
+      "metavar": "HIGH:LOW[@S],...",
+      "help": "inclusive bands of starting noise levels (sigmas) for the refine adapter. The first matching band uses its optional @S strength or the base strength. Steps outside the bands use zero",
+      "example": "\"0.909375:0@0.8\""
+    },
+    {
+      "name": "refiner_audio",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"auto\"",
+      "choices": [
+        "auto",
+        "frozen",
+        "refined",
+        "isolated"
+      ],
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies stage 2's audio."
+        }
+      },
+      "metavar": "A",
+      "help": "the run's audio in stage 2, whatever runs it: auto (the default), frozen in a one-step refine and refined in the distilled three steps; frozen, stage 1's audio held fixed beside the video at sigma 0, never noised or stepped, the soundtrack stage 1's; refined, the audio noised and denoised with the video, the soundtrack stage 2's; or isolated, the video alone, the soundtrack stage 1's; refined with a SoL refiner, a refiner adapter or the distilled one step, and isolated in the distilled three steps, warn as off their recipe, and a run without audio runs stage 2 on the video alone"
+    },
+    {
+      "name": "adain",
+      "type": "choice_or_number",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "choices": [
+        "auto",
+        "anchored"
+      ],
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies stage 2's restyle."
+        }
+      },
+      "metavar": "auto|anchored|F",
+      "help": "stage 2's AdaIN shared push: the upscaled latent's channel levels moved toward the stage-1 latent's before stage 2 noises it, by a factor from 0 to 4 (default 1, whatever runs stage 2; 0 leaves it out, past 1 it overshoots on purpose); auto, the factor per run that lands the final at --adain-target on the overdrive gauge, never below 1, its spread following it (--adain-spread) and its region levels on top (--adain-region); or anchored, the push only where the stage-1 latent has persistent texture (a frozen latent texture estimate, persistent across neighboring latent frames), --adain-detail above the stage-1 latent's own level on the overdrive gauge, everything else at --adain-background, and a restyle as --adain auto's where auto is the safer start (--adain-fallback); anchored is refused beside a given --adain-spread factor (its map scales the whole correction) and beside --adain-guard retry (a retry re-picks one shared factor), and warns as untested with --adain-region above 0 and with refiners other than sol25-adapter and sol23; a run of one stage has no upscale, and refuses it",
+      "example": "1.0"
+    },
+    {
+      "name": "adain_target",
+      "type": "choice_or_number",
+      "takes": "runs",
+      "default": "\"auto\"",
+      "choices": [
+        "auto"
+      ],
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies stage 2's restyle."
+        }
+      },
+      "metavar": "auto|LEVEL",
+      "help": "with --adain auto, the overdrive gauge's reading it lands the final at, and with --adain anchored the one auto's factor for the run aims at, which --adain-fallback and --adain-background auto read: auto (the default), the refine's calibrated level, 0.6 for sol25-adapter: at a stage-2 restart that refines as its saved run did, the saved run's own when it took auto's, the calibration's when it gave one; or a level from 0 to 1.5, where 0 is a natural full-size picture's detail per token and 1 the same picture's at half size; refused beside a factor"
+    },
+    {
+      "name": "adain_offset",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"saved\"",
+      "choices": [
+        "saved",
+        "measured"
+      ],
+      "metavar": "saved|measured",
+      "help": "with --adain auto or anchored at a stage-2 restart, the offset auto predicts the final from: saved (the default), the one the saved run used, with the rest of its calibration when the restart refines as it did, so that an unchanged restart picks its factor and gives its output, and alone when the new refine has its refiner and steps, else the refine's calibrated one, as a first run takes; or measured, the one the saved run's measured final gives, when the restart refines as it did, at its seed and noise stream and with its audio, from its stage-1 latents and text station, on the same files, else saved with a warning; it counts only when the restart gives it, never inherited from the saved run, and measured is refused beside a factor and outside a stage-2 restart"
+    },
+    {
+      "name": "adain_spread",
+      "type": "choice_or_number",
+      "takes": "runs",
+      "default": "\"match\"",
+      "choices": [
+        "match"
+      ],
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies stage 2's restyle."
+        }
+      },
+      "metavar": "match|F",
+      "help": "AdaIN's spread gain, each channel's deviation scaled toward the stage-1 latent's: match (the default), the shared push's factor, given or picked, as AdaIN blends both; or a factor of its own from 0 to 4, at --adain 0 too"
+    },
+    {
+      "name": "adain_guard",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"warn\"",
+      "choices": [
+        "warn",
+        "retry",
+        "off"
+      ],
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies stage 2 and its guard."
+        }
+      },
+      "metavar": "G",
+      "help": "what happens when the final latent reads past the refine's warning level on the overdrive gauge, where a one-step refine draws a fine grid on smooth surfaces: warn (the default), a warning; retry, stage 2 once more from the same start at the shared push this final asks for to land at the target, the region levels unchanged; or off; the region levels raise the level by their share"
+    },
+    {
+      "name": "adain_region",
+      "type": "number",
+      "takes": "runs",
+      "default": "0.0",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies stage 2's restyle."
+        }
+      },
+      "metavar": "S",
+      "help": "AdaIN's region levels: each window's level of the upscaled latent moved toward the stage-1 latent's there, less that correction's mean over the clip (each chunk's in a chunked run), at this strength from 0 (the default, off) to 4, at any shared push: regional contrast that desaturates in proportion, about 6% at 1 and 11% at 2; 2 suggested with sol25-adapter"
+    },
+    {
+      "name": "adain_region_window",
+      "type": "integer",
+      "takes": "runs",
+      "default": "5",
+      "minimum": 3.0,
+      "maximum": 15.0,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies stage 2's restyle."
+        }
+      },
+      "metavar": "K",
+      "help": "with --adain-region above 0, the region window: an odd number of tokens from 3 to 15 (default 5, about 160 pixels), square within each latent frame, the same pixel scale at every size; a smaller window gives more edge and less color"
+    },
+    {
+      "name": "adain_region_saturation",
+      "type": "choice_or_number",
+      "takes": "one value",
+      "default": "\"off\"",
+      "choices": [
+        "auto",
+        "off"
+      ],
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "value": "\"off\"",
+      "reason": "the saturation restore, a chroma gain after decoding, waits for a test that confirms it undoes the region levels' desaturation",
+      "metavar": "auto|off|GAIN",
+      "help": "with --adain-region above 0, the region levels' desaturation restored after decoding; planned, and off until a test confirms it"
+    },
+    {
+      "name": "adain_detail",
+      "type": "number",
+      "takes": "runs",
+      "default": "0.75",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies stage 2's restyle."
+        }
+      },
+      "metavar": "D",
+      "help": "with --adain anchored, how far above the stage-1 latent's own level its persistent texture is pushed, in overdrive-gauge units, from 0 to 2 (default 0.75: textured scenes +8 to +30% edge contrast in testing; 1.25 passed on a tidal-inlet prompt at two refine starts; people, fabric or water near the camera showed motion costs from about 1)"
+    },
+    {
+      "name": "adain_background",
+      "type": "choice_or_number",
+      "takes": "runs",
+      "default": "\"draft\"",
+      "choices": [
+        "draft",
+        "auto"
+      ],
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies stage 2's restyle."
+        }
+      },
+      "metavar": "draft|auto|F",
+      "help": "with --adain anchored, the factor of every token outside persistent texture: draft (the default), factor 1, the stage-1 latent's own levels, which against auto cut fine motion 43-65% and the 8 px pattern 74-95% on snow, ice and a night sky in testing; auto, auto's factor capped at 2, sharper on sparse frames and keeping part of auto's artifacts, which its large pushes of 2.5-3.8 caused; or a factor from 0 to 4; texture never sits below the background"
+    },
+    {
+      "name": "adain_fallback",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"auto\"",
+      "choices": [
+        "auto",
+        "off"
+      ],
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies stage 2's restyle."
+        }
+      },
+      "metavar": "auto|off",
+      "help": "with --adain anchored, where ordinary auto is the safer start: auto (the default), restyled exactly as --adain auto would restyle it where auto holds its floor (the stage-1 latent already reads past the target; the texture push repainted takes dense with texture in testing) or where the start anchored would apply, its map's or its one factor's, forecasts a final past the refine's warning level; off, anchored's own start applied always"
+    },
+    {
+      "name": "draft_coherence",
+      "type": "number",
+      "takes": "runs",
+      "default": "0.0",
+      "minimum": 0.0,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latents already embody the draft."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents already embody the draft."
+        }
+      },
+      "metavar": "TAU",
+      "help": "temporal coherence in the draft's steps, Enhance-A-Video's gain on the video self-attention: its temperature tau, 0 (the default) for off; every block's self-attention output is raised by max(1, (tau + W) x CFI), CFI the mean weight each latent frame's queries put on the other frames within --coherence-frames' window of W; steadier frames, a little softer, and a take that may change when the first draft step takes it; 4 tested",
+      "example": "4.0"
+    },
+    {
+      "name": "refiner_coherence",
+      "type": "number",
+      "takes": "runs",
+      "default": "0.0",
+      "minimum": 0.0,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies the refiner's stage 2."
+        }
+      },
+      "metavar": "TAU",
+      "help": "temporal coherence in the refine's steps, one or three, as --draft-coherence in the draft's: tau, 0 (the default) for off; a run of one stage has no refine, and refuses a tau above 0",
+      "example": "4.0"
+    },
+    {
+      "name": "draft_coherence_sigma_window",
+      "type": "text",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latents already embody the draft."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents already embody the draft."
+        }
+      },
+      "metavar": "HIGH:LOW[@TAU],...",
+      "help": "with --draft-coherence above 0, the draft steps it applies at, by the noise level each starts from, in --adapter-sigma-window's bands: each from HIGH down to LOW, both included, its ends in either order, or LOW alone for LOW up to 1, separated by commas, @TAU giving a tau in place of --draft-coherence within the band; a step takes the first band that holds its level, and runs without the gain where none does, such as 0.995:0 for every step of the default eight-step draft but the first, whose second starts at 0.99375, or 0.99:0 for a four- or two-step draft's (default: every step)",
+      "example": "\"0.995:0\""
+    },
+    {
+      "name": "refiner_coherence_sigma_window",
+      "type": "text",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies the refiner's stage 2."
+        }
+      },
+      "metavar": "HIGH:LOW[@TAU],...",
+      "help": "with --refiner-coherence above 0, the refine steps it applies at, as --draft-coherence-sigma-window for the draft's, such as 1:0.9 for the three-step refine's first step (default: every step)",
+      "example": "\"1:0.9\""
+    },
+    {
+      "name": "coherence_frames",
+      "type": "choice_or_integer",
+      "takes": "runs",
+      "default": "9",
+      "choices": [
+        "all"
+      ],
+      "minimum": 3.0,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latents already embody the draft's temporal coherence."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents already embody both stages' temporal coherence."
+        }
+      },
+      "metavar": "N|all",
+      "help": "with temporal coherence on in a stage, the window it measures each latent frame's attention within, its frames in the gain: an odd number of latent frames from 3 (default 9, about 3 s), the window of a frame near an end of the clip the frames on its inner side, the whole clip when it has fewer; or all, the whole clip, Enhance-A-Video's own form, which does little on long clips, whose frames attend mostly near themselves",
+      "example": "9"
+    },
+    {
+      "name": "coherence_conditions",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"scale\"",
+      "choices": [
+        "scale",
+        "keep"
+      ],
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latents already embody the draft's temporal coherence."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents already embody both stages' temporal coherence."
+        }
+      },
+      "metavar": "C",
+      "help": "with temporal coherence on in a stage, the gain on the conditioning tokens' attention output, an anchored first frame's, appended images', a reference image's and a chunk's carried frames': scale (the default), as the generated tokens'; or keep, left as it is; generated keyframe slots are always scaled, and the measure is the same either way"
+    },
+    {
+      "name": "stage1_sparse_attention",
+      "type": "text",
+      "takes": "runs",
+      "default": "\"dense\"",
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latent embodies stage-1 sparse attention."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent embodies both stages' attention."
+        }
+      },
+      "metavar": "STEPS",
+      "help": "stage 1's sparse video self-attention, Sol-Attn: dense (the default), one tau for every step, a tau or dense for each step, separated by commas, or steps by number such as 5-8=1.5, the others dense; a larger tau computes fewer key blocks exactly, faster and further from dense attention",
+      "example": "\"5-8=1.5\""
+    },
+    {
+      "name": "stage2_sparse_attention",
+      "type": "text",
+      "takes": "runs",
+      "default": "\"dense\"",
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent embodies both stages' attention."
+        }
+      },
+      "metavar": "STEPS",
+      "help": "stage 2's sparse video self-attention, as stage 1's, or auto: Sol-Engine's published schedule, taus 1, 1.25 and 1.5 on the distilled stage's three steps",
+      "example": "\"auto\""
+    },
+    {
+      "name": "stage1_dense_layers",
+      "type": "text",
+      "takes": "runs",
+      "default": "\"0\"",
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latent embodies stage-1 sparse attention."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent embodies both stages' attention."
+        }
+      },
+      "metavar": "LAYERS",
+      "help": "the transformer blocks that keep dense attention on stage 1's sparse steps: numbers and ranges such as 0,46-47, or none (default: 0)",
+      "example": "\"0,46-47\""
+    },
+    {
+      "name": "stage2_dense_layers",
+      "type": "text",
+      "takes": "runs",
+      "default": "\"0\"",
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent embodies both stages' attention."
+        }
+      },
+      "metavar": "LAYERS",
+      "help": "the transformer blocks that keep dense attention on stage 2's sparse steps, as stage 1's (default: 0)",
+      "example": "\"0\""
+    },
+    {
+      "name": "sparse_attention_refinement",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"routing\"",
+      "choices": [
+        "off",
+        "routing",
+        "first-order",
+        "all"
+      ],
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latent embodies stage-1 sparse attention."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent embodies both stages' attention."
+        }
+      },
+      "metavar": "REFINEMENT",
+      "help": "what every sparse step of both stages refines: off (Sol-Attn as published), routing (each query block routes the key blocks with the largest estimated error; the default), first-order (a first-order correction for the blocks left to their mean keys and values) or all (both)",
+      "example": "\"routing\""
+    },
+    {
+      "name": "hdr",
+      "type": "choice",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "choices": [
+        "SRGB_LINEAR",
+        "ACESCG",
+        "ACESCCT"
+      ],
+      "metavar": "MODE",
+      "help": "an HDR run, and what its EXR images and EXR frames hold: SRGB_LINEAR (linear Rec.709 light), ACESCG (linear ACEScg light) or ACESCCT (ACEScct codes); LTX-2.5's native HDR starts from an EXR on frame 0 and writes STEM_exr/ and a BT.2100 HLG MP4; unset, SDR",
+      "example": "\"SRGB_LINEAR\""
+    },
+    {
+      "name": "generate_audio",
+      "type": "boolean",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "restart": {
+        "video": {
+          "mode": "locked",
+          "reason": "The saved latent holds the audio at this value."
+        }
+      },
+      "metavar": "",
+      "help": "the audio, denoised with the video and decoded into the MP4 (default on, but off for an HDR conversion, which is video-only); off, the video is denoised alone"
+    },
+    {
+      "name": "generate_video",
+      "type": "boolean",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "audio": {
+          "mode": "locked",
+          "reason": "The saved latent holds the video at this value."
+        }
+      },
+      "metavar": "",
+      "help": "the video, denoised with the audio and decoded into the MP4 (default on); off, text to audio: the audio alone, from the prompt, in one stage on stage 1's schedule and sampler, decoded into STEM.m4a"
+    },
+    {
+      "name": "generated_keyframes",
+      "type": "integer",
+      "takes": "runs",
+      "default": "0",
+      "minimum": 0.0,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "N",
+      "help": "LTX-2.5's generated keyframe slots, N evenly spaced interior frames generated with the video in both stages and dropped before the decode, LTX-2.5's learned keyframe marker on them and on frame 0 (default 0)"
+    },
+    {
+      "name": "text_conditioning",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "STATION",
+      "help": "instead of a prompt, the prompt tensors of a text station: video_encoding, audio_encoding and attention_mask; with --prompt-unconditional, the empty prompt's",
+      "example": "\"renders/clip_text.safetensors\""
+    },
+    {
+      "name": "vae_sharpen",
+      "type": "number",
+      "takes": "runs",
+      "default": "0.0",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "metavar": "A",
+      "help": "the diffusion decoder's sharpening of its final stage's context, an unsharp mask's amount from 0 to 10 (default 0, off); the conv decoder takes none"
+    },
+    {
+      "name": "vae_sharpen_radius",
+      "type": "number",
+      "takes": "runs",
+      "default": "2.0",
+      "minimum": 0.0,
+      "maximum": 8.0,
+      "exclusive_minimum": true,
+      "metavar": "R",
+      "help": "the sharpening's radius in output pixels, above 0 and at most 8 (default 2)"
+    },
+    {
+      "name": "adapters",
+      "type": "adapters",
+      "takes": "runs",
+      "default": "[]",
+      "record": {
+        "item": "adapter",
+        "members": [
+          "path",
+          "name",
+          "strength",
+          "exclude",
+          "include",
+          "sigma_window",
+          "stage1_sigma_window",
+          "stage2_sigma_window",
+          "stage1_steps",
+          "stage2_steps",
+          "stage1_strength",
+          "stage2_strength",
+          "distilled"
+        ],
+        "required": [],
+        "negatable": [
+          "distilled"
+        ],
+        "member_flags": {
+          "strength": {
+            "metavar": "S",
+            "help": "the latest entry's common strength, its strength in each stage without one of its own: a finite number, negative ones too, 0 turning the entry off (default 1)"
+          },
+          "exclude": {
+            "metavar": "TERMS",
+            "help": "the targets the latest entry leaves out, as target terms separated by commas: category names joined by dots, optionally limited by @ to blocks 0 to 47, numbers or ranges joined by +, such as attn1.gate, to_v@40-47 or @0-23 (default: none); an exclusion wins over an inclusion"
+          },
+          "include": {
+            "metavar": "TERMS",
+            "help": "the only targets the latest entry applies to, less its exclusions, as target terms in --adapter-exclude's form, such as attn1@0-15 (default: every target)"
+          },
+          "sigma_window": {
+            "metavar": "HIGH:LOW[@S],...",
+            "help": "the latest entry's common window: the noise levels it applies at, step by step, as bands separated by commas, each from HIGH down to LOW, both included, its ends in either order, or LOW alone for LOW up to 1, and with @S its strength within the band, such as 0.909375:0; a step takes the first band that holds the level it starts from, and runs without the entry where none does (default: every level)"
+          },
+          "stage1_sigma_window": {
+            "metavar": "HIGH:LOW[@S],...",
+            "help": "the latest entry's window in stage 1, in place of its common window"
+          },
+          "stage2_sigma_window": {
+            "metavar": "HIGH:LOW[@S],...",
+            "help": "the latest entry's window in stage 2, in place of its common window"
+          },
+          "stage1_steps": {
+            "metavar": "S,S,...",
+            "help": "the latest entry's strength at each of stage 1's steps, in the schedule's order, the step from the highest level first, as the console prints them, such as 0,0,1,1 for the four-step draft's last two steps: one a step, in place of its common window there, and refused beside its stage-1 window; a stage-1 strength of 0 still turns it off there"
+          },
+          "stage2_steps": {
+            "metavar": "S,S,...",
+            "help": "the latest entry's strength at each of stage 2's steps, as --adapter-stage1-steps gives stage 1's"
+          },
+          "stage1_strength": {
+            "metavar": "S",
+            "help": "the latest entry's strength in stage 1, in place of its common strength"
+          },
+          "stage2_strength": {
+            "metavar": "S",
+            "help": "the latest entry's strength in stage 2, in place of its common strength"
+          },
+          "distilled": {
+            "metavar": "true|false",
+            "help": "true makes the latest entry Lightricks' distilled adapter, or, with no --adapter before it, starts an entry of its own, whose file KinoMTL finds: the run applies it to the generation's dev transformer, at the generation's strength (0.5 for LTX-2.3, 1 for LTX-2.5) in each stage the entry sets no strength for (default false)"
+          }
+        }
+      },
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "PATH|KEYWORD[:S|:S1:S2]",
+      "help": "append an adapter entry: a file, PATH[:S|:S1:S2], or a known adapter KinoMTL finds by its keyword, KEYWORD[:S|:S1:S2], such as sol25 or lv-2step (a token with a / or a . is a path); following adapter modifiers apply to this entry; with no --adapter, --adapter-distilled true adds Lightricks' distilled adapter and --no-adapter-distilled drops it, keeping a configuration file's other adapters"
+    },
+    {
+      "name": "images",
+      "type": "images",
+      "takes": "runs",
+      "default": "[]",
+      "record": {
+        "item": "image",
+        "members": [
+          "path",
+          "frame_index",
+          "strength",
+          "stage1_strength",
+          "stage2_strength",
+          "each_chunk",
+          "attention_bias"
+        ],
+        "required": [
+          "path"
+        ],
+        "negatable": [
+          "each_chunk"
+        ],
+        "member_flags": {
+          "frame_index": {
+            "metavar": "POS",
+            "help": "the latest image's position in the clip or in each chunk. Use first (default), last, or a signed frame number. Negative positions are guides before the start"
+          },
+          "strength": {
+            "metavar": "S",
+            "help": "the latest image's strength in each stage without one of its own, from 0 to 1 (default 1)"
+          },
+          "stage1_strength": {
+            "metavar": "S",
+            "help": "the latest image's strength in stage 1, from 0 to 1, in place of its strength"
+          },
+          "stage2_strength": {
+            "metavar": "S",
+            "help": "the latest image's strength in stage 2, from 0 to 1, in place of its strength"
+          },
+          "each_chunk": {
+            "metavar": "",
+            "help": "use the latest image as a guide in every chunk and count its position from each chunk's start"
+          },
+          "attention_bias": {
+            "metavar": "B,B,...",
+            "help": "the latest image's attention bias in each chunk, from -128 to 128. The last value is reused in later chunks. A nonzero bias used by a chunk requires dense video self-attention"
+          }
+        }
+      },
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "PATH[@POS][:S]",
+      "help": "condition the video at POS with an image. Use first (default), last, or a signed frame number. Strength S is 0 to 1 (default 1), and PATH[@POS]:S1:S2 sets separate stage strengths. Each member flag sets the latest image once. In TOML, use an array of records with path and any of frame_index, strength, stage1_strength, stage2_strength, each_chunk, and attention_bias",
+      "example": "[{ path = \"first.png\" }, { path = \"last.png\", frame_index = \"last\", strength = 0.8 }]"
+    },
+    {
+      "name": "first_frame_mode",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"anchor\"",
+      "choices": [
+        "anchor",
+        "guide"
+      ],
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "M",
+      "help": "anchor (default) holds a clip-time image on output frame 0 at its strength. guide appends that image's tokens. Every other placement always uses appended guide tokens"
+    },
+    {
+      "name": "hdr_reference",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "VIDEO",
+      "help": "an SDR video an HDR run (--hdr) converts with its generation's SDR-to-HDR IC-LoRA, LTX-2.3's in LogC3, LTX-2.5's in ACEScct: the adapter that declares it, or Lightricks' file found beside the model files or in the Hugging Face cache; video-only, with no images, the run's frames taken from its start",
+      "example": "\"input/clip.mp4\""
+    },
+    {
+      "name": "hdr_reference_strength",
+      "type": "number",
+      "takes": "runs",
+      "default": "1.0",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "S",
+      "help": "how strongly the reference conditions each stage, from 0 to 1 (default 1): its tokens' mask is 1 - S"
+    },
+    {
+      "name": "hdr_reference_fit",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"pad\"",
+      "choices": [
+        "pad",
+        "crop"
+      ],
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "FIT",
+      "help": "KinoMTL's own: how the reference fills the run's size: pad (the default: fit inside it without upscaling, then reflect the bottom and right) or crop (a center crop to its aspect, then a resize, every pixel the video's)"
+    },
+    {
+      "name": "frozen_video",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "VIDEO",
+      "help": "a video file the run generates the audio for: its frames, from its start, encoded at the run's size and held as they are while one stage denoises the audio with them; the frames are the file's unless given, as many of its frames as make 8k + 1, at the file's frame rate, which a rate given must match within 0.1%, and a duration counts its frames at that rate; the MP4 is the file's own video track with the new audio",
+      "example": "\"input/clip.mp4\""
+    },
+    {
+      "name": "frozen_video_fit",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"pad\"",
+      "choices": [
+        "pad",
+        "crop"
+      ],
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "FIT",
+      "help": "how the frozen video fills the run's size for its encoding: pad (the default: fit inside it without upscaling, then reflect the bottom and right) or crop (a center crop to its aspect, then a resize); the MP4 keeps the file's own frames either way"
+    },
+    {
+      "name": "frozen_audio",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "AUDIO",
+      "help": "an audio file the run generates a video to: its first sound track from the start, as long as the frames last at the run's frame rate, resampled and encoded by the audio VAE and held as it is in both stages while the video denoises beside it; without frames or a duration, as many frames as the sound covers up to the default 121, and frames or a duration given must be covered; the MP4 carries the file's own sound",
+      "example": "\"input/voice.wav\""
+    },
+    {
+      "name": "chunked",
+      "type": "boolean",
+      "takes": "runs",
+      "default": "false",
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latents follow the run's chunks."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents follow the run's chunks."
+        }
+      },
+      "metavar": "",
+      "help": "generate the clip as overlapping chunks, as the Lightricks reference generates long clips: chunks of 97 frames, each passing its last 25 to the next, whose first latent frames, video and audio, are those, held fixed, the decoded chunks crossfaded over those 25 where they meet; --chunk-frames, --chunk-carry-frames and --chunk-blend-frames change the layout and chunk the run too; a clip that fits in one chunk runs as one"
+    },
+    {
+      "name": "chunk_frames",
+      "type": "integer",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "minimum": 1.0,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latents follow the run's chunks."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents follow the run's chunks."
+        }
+      },
+      "metavar": "N",
+      "example": "113",
+      "help": "a chunk's frames, 8k + 1, the frames it carries in included (default 97); the last chunk takes what remains, its carried frames and the rest"
+    },
+    {
+      "name": "chunk_carry_frames",
+      "type": "integer",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "minimum": 1.0,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latents follow the run's chunks."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents follow the run's chunks."
+        }
+      },
+      "metavar": "N",
+      "example": "25",
+      "help": "the frames each chunk passes to the next, 8k + 1, at least 17 and fewer than a chunk's (default 25): the next chunk's window starts that many frames before the earlier one ends, and its first latent frames are the earlier chunk's last, video and audio, held fixed"
+    },
+    {
+      "name": "chunk_blend_frames",
+      "type": "integer",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "minimum": 0.0,
+      "metavar": "N",
+      "example": "0",
+      "help": "the decoded frames crossfaded where two chunks meet, 0 to the carried frames and fewer than a chunk's own (default: the carried frames; 0 a cut); a chunk's own frames are its frames after those it carries in"
+    },
+    {
+      "name": "chunk_decode",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"chunks\"",
+      "choices": [
+        "chunks",
+        "whole"
+      ],
+      "metavar": "D",
+      "help": "how a chunked run decodes its video: chunks (the default), each chunk's latents on their own, joined over the frames they share with --chunk-blend-frames crossfaded, as the Lightricks reference decodes; or whole, the chunks' latents joined into the clip's and decoded as one clip; the audio is decoded chunk by chunk either way, each on its own time, joined with a 40 ms equal-power crossfade"
+    },
+    {
+      "name": "chunk_exposure",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"auto\"",
+      "choices": [
+        "auto",
+        "keep",
+        "off"
+      ],
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies stage 2's exposure."
+        }
+      },
+      "metavar": "auto|keep|off",
+      "help": "the exposure of each later chunk's new frames in a chunked run's stage 2, which a refine beside the frames a chunk carries in brightens, the more the further from them: keep, each new latent frame shifted channel by channel so that the refine moves its mean as much as it moved the carried frames, the earlier chunk's output there against this chunk's start, a shift of whole frames that leaves their texture as the refine made it; off, the new frames as the refine leaves them; or auto (the default), keep, and at a restart the saved run's, a draft's as it resolved it, off for a run from before this option"
+    },
+    {
+      "name": "chunk_prompts",
+      "type": "texts",
+      "takes": "runs",
+      "default": "[]",
+      "repeated": true,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "TEXT",
+      "help": "the prompt of each chunk after the first, in order, one --chunk-prompts each, its text whole, commas included; a chunk past them takes the last, and the first chunk the run's prompt; in a file, a list of strings; for a chunked run, with the run's text encoder"
+    },
+    {
+      "name": "chunk_prompt_files",
+      "type": "texts",
+      "takes": "runs",
+      "default": "[]",
+      "repeated": true,
+      "source_only": true,
+      "metavar": "PATH",
+      "help": "the same, each from a UTF-8 file read as --prompt-file reads one; not with --chunk-prompts"
+    },
+    {
+      "name": "reference_image",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "expand_home": true,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "IMAGE",
+      "example": "\"subject.png\"",
+      "help": "shorthand for one extra image record at local frame 0 in every chunk. Set its strength and attention bias with --reference-image-strength and --reference-attention-bias"
+    },
+    {
+      "name": "reference_image_strength",
+      "type": "number",
+      "takes": "runs",
+      "default": "1.0",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "S",
+      "help": "how strongly the reference image conditions each chunk, from 0 to 1 (default 1): its tokens' mask is 1 - S"
+    },
+    {
+      "name": "reference_attention_bias",
+      "type": "numbers",
+      "takes": "runs",
+      "default": "[]",
+      "minimum": -128,
+      "maximum": 128,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already embodies this generation or conditioning value."
+        }
+      },
+      "metavar": "B,B,...",
+      "help": "set the shorthand --reference-image record's per-chunk attention biases. The values follow --image-attention-bias and apply only to the shorthand record"
+    },
+    {
+      "name": "reference_video",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "expand_home": true,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents carry the reference video conditioning."
+        }
+      },
+      "metavar": "VIDEO",
+      "help": "guide SDR video generation with frames from the start of an SDR clip. The guide takes the run's frame count and uses its frame rate. The run's audio settings control the soundtrack",
+      "example": "\"input/clip.mp4\""
+    },
+    {
+      "name": "reference_video_strength",
+      "type": "number",
+      "takes": "runs",
+      "default": "1.0",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents carry the reference video conditioning."
+        }
+      },
+      "metavar": "S",
+      "help": "how strongly --reference-video guides generation, from 0 to 1 (default 1). A strength of 0 skips reading the clip"
+    },
+    {
+      "name": "reference_video_fit",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"crop\"",
+      "choices": [
+        "crop",
+        "pad"
+      ],
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents carry the reference video conditioning."
+        }
+      },
+      "metavar": "crop|pad",
+      "help": "crop (default) fills each selected stage by center cropping and resizing. pad fits the clip inside without upscaling and reflects the bottom and right edges"
+    },
+    {
+      "name": "reference_video_filter",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"bilinear\"",
+      "choices": [
+        "bilinear",
+        "lanczos"
+      ],
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents carry the reference video conditioning."
+        }
+      },
+      "metavar": "bilinear|lanczos",
+      "help": "filter for resizing an SDR reference clip to a stage: bilinear (default) or antialiased Lanczos-3"
+    },
+    {
+      "name": "reference_video_stage",
+      "type": "choice_or_integer",
+      "takes": "runs",
+      "default": "\"both\"",
+      "choices": [
+        "both"
+      ],
+      "minimum": 1.0,
+      "maximum": 2.0,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latents carry the reference video conditioning."
+        }
+      },
+      "metavar": "1|2|both",
+      "help": "choose stage 1, stage 2, or both (default) for --reference-video. A draft can save a stage-2 guide for its restart",
+      "example": "2"
+    },
+    {
+      "name": "vae_tiling",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"auto\"",
+      "choices": [
+        "auto",
+        "single",
+        "custom"
+      ],
+      "metavar": "M",
+      "help": "the video decode's temporal tiles: auto (the default: the longest that fits the memory budget), single or custom"
+    },
+    {
+      "name": "vae_temporal_tile_frames",
+      "type": "integer",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "minimum": 0.0,
+      "metavar": "N",
+      "help": "custom tiles' frames (default 256); selects custom",
+      "example": "64"
+    },
+    {
+      "name": "vae_temporal_overlap_frames",
+      "type": "integer",
+      "takes": "runs",
+      "default": "24",
+      "minimum": 0.0,
+      "metavar": "N",
+      "help": "custom tiles' overlap (default 24); selects custom"
+    },
+    {
+      "name": "encode_quality",
+      "type": "number",
+      "takes": "runs",
+      "default": "0.65",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "metavar": "Q",
+      "help": "the HEVC encoder's quality, 0 to 1 (default 0.65)"
+    },
+    {
+      "name": "audio_onset_trim",
+      "type": "onset_trim",
+      "takes": "runs",
+      "default": "\"auto\"",
+      "metavar": "T",
+      "help": "auto (the default: zero the first 120 ms if it clicks), off, or a duration in milliseconds to always zero"
+    },
+    {
+      "name": "save_audio_sidecar",
+      "type": "boolean",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "metavar": "",
+      "help": "STEM.wav, the audio as a float32 WAV"
+    },
+    {
+      "name": "save_hdr_heic_frames",
+      "type": "boolean",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "metavar": "",
+      "help": "STEM_heic/, an HDR run's frames as 10-bit BT.2100 PQ HEIC stills, which save-all leaves off"
+    },
+    {
+      "name": "save_vae_frames",
+      "type": "boolean",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "metavar": "",
+      "help": "STEM_vae_frames/, the frames as 8-bit sRGB PNGs, which save-all leaves off"
+    },
+    {
+      "name": "save_all_sidecars",
+      "type": "boolean",
+      "takes": "runs",
+      "default": "false",
+      "metavar": "",
+      "help": "every sidecar but the PNGs and the frames file"
+    },
+    {
+      "name": "model_generation",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"2.5\"",
+      "nullable": true,
+      "choices": [
+        "2.3",
+        "2.5"
+      ],
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latent fixes checkpoint generation and geometry."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent fixes checkpoint generation and geometry."
+        },
+        "audio": {
+          "mode": "locked",
+          "reason": "The saved latent holds the video at this value."
+        },
+        "video": {
+          "mode": "locked",
+          "reason": "The saved latent holds the audio at this value."
+        }
+      },
+      "metavar": "G",
+      "help": "2.3 or 2.5 (default: the named transformer's, otherwise 2.5)"
+    },
+    {
+      "name": "weights_path",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "expand_home": true,
+      "metavar": "P",
+      "help": "an LTX-2.5 pack directory or an LTX-2.3 checkpoint, BF16 or FP8",
+      "example": "\"ltx-2.3-22b-distilled.safetensors\""
+    },
+    {
+      "name": "gemma_variant",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"qat\"",
+      "choices": [
+        "qat",
+        "plain"
+      ],
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "Gemma discovery remains part of the inspected inventory; decode does not encode text."
+        }
+      },
+      "metavar": "V",
+      "help": "LTX-2.3's Gemma 3 when no folder is named: qat (the default), the QAT-unquantized release LTX-2.3 pairs, or plain, google/gemma-3-12b-it"
+    },
+    {
+      "name": "spatial_upscaler_path",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "expand_home": true,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent needs no upscaling, but this source remains in resource inspection."
+        }
+      },
+      "metavar": "P",
+      "help": "the spatial x2 upscaler file",
+      "example": "\"ltx-2.3-spatial-upscaler-x2.safetensors\""
+    },
+    {
+      "name": "transformer_path",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "expand_home": true,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "Decode skips transformer execution but resource preparation inspects this source."
+        }
+      },
+      "metavar": "P",
+      "help": "the transformer: a native file, BF16 or FP8, or a Diffusers transformer folder",
+      "example": "\"transformer.safetensors\""
+    },
+    {
+      "name": "text_encoder_path",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "expand_home": true,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The source remains in the inspected inventory; decode does not encode text."
+        }
+      },
+      "metavar": "P",
+      "help": "the text encoder: LTX-2.5's Gemma 4 file, or LTX-2.3's Gemma 3 folder, with tokenizer.json and the model's safetensors",
+      "example": "\"gemma-3-12b-it-qat-q4_0-unquantized\""
+    },
+    {
+      "name": "video_vae",
+      "type": "text_choice",
+      "takes": "runs",
+      "default": "\"conv\"",
+      "choices": [
+        "conv",
+        "diffusion"
+      ],
+      "metavar": "D",
+      "help": "the video decoder: conv (the default) or diffusion, LTX-2.5's one-step diffusion decoder, which decodes either generation"
+    },
+    {
+      "name": "video_vae_path",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "expand_home": true,
+      "metavar": "P",
+      "help": "the video VAE file, which must hold the decoder --video-vae selects",
+      "example": "\"video_vae.safetensors\""
+    },
+    {
+      "name": "audio_vae_path",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "expand_home": true,
+      "metavar": "P",
+      "help": "the audio VAE file",
+      "example": "\"audio_vae.safetensors\""
+    },
+    {
+      "name": "duration_head_path",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "expand_home": true,
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The restart uses recorded frame count and this source remains in inspected capabilities."
+        },
+        "decode": {
+          "mode": "locked",
+          "reason": "Decode uses recorded frame count and this source remains in inspected capabilities."
+        }
+      },
+      "metavar": "P",
+      "help": "LTX-2.5's duration head file, which an automatic duration runs",
+      "example": "\"ltx-2.5-duration-head-bf16.safetensors\""
+    },
+    {
+      "name": "refiner_path",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "expand_home": true,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved final latent already embodies the refiner's stage 2."
+        }
+      },
+      "metavar": "P",
+      "help": "with a SoL refiner, its transformer, a native checkpoint or a Diffusers transformer folder of the refiner's generation (default: transformer/ in the cached main snapshot of Efficient-Large-Model/SoL-Refiner-LTX-2.3-One-Step for sol23, of Efficient-Large-Model/SoL-Refiner-LTX-2.5-for-MiniMax-H3 for sol25)",
+      "example": "\"sol/transformer\""
+    },
+    {
+      "name": "rank26",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"all\"",
+      "choices": [
+        "off",
+        "feed-forward",
+        "projections",
+        "all"
+      ],
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "Decode skips transformer execution, but rank26 remains part of the inspected resource policy."
+        }
+      },
+      "metavar": "PRODUCTS",
+      "help": "the products that run through rank-26 block products where they pay: off, feed-forward (the video feed-forward), projections (the video attention projections) or all (both; the default)"
+    },
+    {
+      "name": "stream_transformer",
+      "type": "boolean",
+      "takes": "runs",
+      "default": "false",
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "Decode skips transformer execution, but stream_transformer remains part of the inspected resource policy."
+        }
+      },
+      "metavar": "",
+      "help": "bind every transformer block in every step, reading it from the disk while the GPU runs the one before, instead of keeping all of them: the transformer then takes about one block's memory instead of 38 GB, and each step reads its file again"
+    },
+    {
+      "name": "layer_tap",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "expand_home": true,
+      "metavar": "DIR",
+      "help": "write a layer tape into DIR, which must exist and hold none: what the video projections of the run's first step that denoises the video read, block by block, for fitting an adapter offline; needs --rank26 off or projections and one seed",
+      "example": "\"tapes/clip\""
+    },
+    {
+      "name": "layer_tap_rows",
+      "type": "integer",
+      "takes": "runs",
+      "default": "2048",
+      "minimum": 1,
+      "metavar": "N",
+      "help": "the video tokens a layer tape samples, one from each of N equal spans (default 2048)"
+    },
+    {
+      "name": "save_latents",
+      "type": "boolean",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "metavar": "",
+      "help": "STEM_stage1.safetensors and STEM.safetensors, the latents after each stage in FP16, which kinomtl-dev decode reads"
+    },
+    {
+      "name": "decode_intermediates",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"off\"",
+      "choices": ["off", "video", "frames", "both"],
+      "metavar": "MODE",
+      "help": "decode the draft and available stage-2 inputs in STEM_intermediates/: off (default), silent HEVC video, frames (PNG for SDR, EXR for HDR), or both"
+    },
+    {
+      "name": "save_stage2_start",
+      "type": "boolean",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "metavar": "",
+      "help": "save STEM_stage2_upscaled.safetensors before AdaIN and STEM_stage2_start.safetensors before conditioning and noise; a supplied start writes only the latter"
+    },
+    {
+      "name": "save_media_conditioning",
+      "type": "boolean",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "restart": {
+        "decode": {
+          "mode": "ignored",
+          "reason": "Decode emits no media conditioning; artifact availability rejects explicit true."
+        }
+      },
+      "metavar": "",
+      "help": "write each stage's media encodings to STEM_stage1_conditioning.safetensors and STEM_stage2_conditioning.safetensors. Available with --image, --reference-video, or --hdr-reference"
+    },
+    {
+      "name": "save_text_conditioning",
+      "type": "boolean",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "restart": {
+        "decode": {
+          "mode": "ignored",
+          "reason": "Decode neither consumes nor creates text-conditioning artifacts."
+        }
+      },
+      "metavar": "",
+      "help": "STEM_text.safetensors, the prompt's encoding, a text station; for a run from a prompt"
+    },
+    {
+      "name": "restart_from",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"decode\"",
+      "choices": [
+        "decode",
+        "stage-2",
+        "audio",
+        "video"
+      ],
+      "metavar": "STAGE",
+      "help": "decode (the default), from the final latents; stage-2, from the stage-1 latents and the text station; audio, the final latents' video held as it is while one stage generates its audio again; or video, the final latents' audio held as it is in both stages while the run generates a video to it from noise, at the run's size or one given; audio and video restarts take the run's prompt or one given, at the run's seed or one given"
+    },
+    {
+      "name": "latent_stage",
+      "type": "choice",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "choices": [
+        "stage-1",
+        "stage-2"
+      ],
+      "metavar": "STAGE",
+      "help": "the latents a decode restart reads: stage-2's, the default, or stage-1's, decoded at half size",
+      "example": "\"stage-1\""
+    },
+    {
+      "name": "stage2_start",
+      "type": "path",
+      "takes": "runs",
+      "default": "\"auto\"",
+      "expand_home": true,
+      "restart": {
+        "decode": {
+          "mode": "locked",
+          "reason": "The saved latent already contains the result of stage 2."
+        }
+      },
+      "metavar": "auto|PATH",
+      "help": "with --restart-from stage-2, refine this start in place of upscaling and AdaIN; auto computes the start again"
+    },
+    {
+      "name": "restart_latents",
+      "type": "path",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "metavar": "PATH",
+      "help": "a latent station to read in place of the run's own",
+      "example": "\"edited.safetensors\""
+    },
+    {
+      "name": "first_frame_marker",
+      "type": "text_choice",
+      "takes": "runs",
+      "default": "\"with-slots\"",
+      "nullable": true,
+      "choices": [
+        "with-slots",
+        "always"
+      ],
+      "restart": {
+        "stage-2": {
+          "mode": "locked",
+          "reason": "The saved stage-1 latent was generated with this frame-0 marker."
+        },
+        "decode": {
+          "mode": "ignored",
+          "reason": "Decode does not mark frame 0."
+        }
+      },
+      "metavar": "M",
+      "help": "with-slots (the default: LTX-2.5's keyframe marker on frame 0 only with generated keyframes) or always (as the Lightricks reference: frame 0 marked in every LTX-2.5 run); LTX-2.3 has no marker"
+    },
+    {
+      "name": "save_frames",
+      "type": "boolean",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "metavar": "",
+      "help": "STEM_frames.safetensors, the decoded frames as F16 [F, H, W, 3] on the decoder's [-1, 1] scale, unclamped, which save-all leaves off"
+    },
+    {
+      "name": "stop_after",
+      "type": "choice",
+      "takes": "runs",
+      "default": "\"decode\"",
+      "choices": [
+        "decode",
+        "stage-1"
+      ],
+      "metavar": "STAGE",
+      "help": "decode (the default), the whole run, or stage-1: a draft, stage 1 alone with its video at half size, saving the stage-1 latents, the text station and the run log that --restart-from stage-2 finishes it from"
+    }
+  ]
+}

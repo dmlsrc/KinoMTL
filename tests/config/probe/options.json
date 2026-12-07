@@ -1,0 +1,106 @@
+{
+  "model": "probe",
+  "stages": [],
+  "layout": [
+    {
+      "group": "Model",
+      "options": [
+        "model"
+      ]
+    },
+    {
+      "group": "Tone",
+      "help": "the tone it plays",
+      "options": [
+        "pitch",
+        "seconds",
+        "beats",
+        "wave"
+      ]
+    },
+    {
+      "group": "Output",
+      "options": [
+        "output",
+        "output_dir",
+        "output_prefix",
+        "output_suffix",
+        "save_run_log",
+        "save_console_log",
+        "save_effective_config"
+      ]
+    },
+    {
+      "group": "Settings",
+      "options": [
+        "check_adapter_weights",
+        "hf_home",
+        "verbose",
+        "quiet",
+        "unknown_keys",
+        "json",
+        "profile_signposts",
+        "profile_signpost_log"
+      ]
+    },
+    {
+      "group": "Run",
+      "options": [
+        "dry_run"
+      ]
+    },
+    {
+      "group": "Restart",
+      "options": [
+        "restart"
+      ]
+    }
+  ],
+  "implications": [],
+  "options": [
+    {
+      "name": "pitch",
+      "type": "integer",
+      "takes": "runs",
+      "default": "440",
+      "minimum": 20.0,
+      "maximum": 20000.0,
+      "metavar": "HZ",
+      "help": "the pitch, in hertz (default 440)"
+    },
+    {
+      "name": "seconds",
+      "type": "number",
+      "takes": "runs",
+      "default": "1.0",
+      "nullable": true,
+      "minimum": 0.0,
+      "exclusive_minimum": true,
+      "metavar": "S",
+      "help": "the length, in seconds"
+    },
+    {
+      "name": "beats",
+      "type": "integer",
+      "takes": "runs",
+      "default": null,
+      "nullable": true,
+      "minimum": 1.0,
+      "metavar": "N",
+      "help": "the length, in beats",
+      "example": "4"
+    },
+    {
+      "name": "wave",
+      "type": "choice",
+      "takes": "one value",
+      "default": "\"sine\"",
+      "choices": [
+        "sine",
+        "square"
+      ],
+      "value": "\"sine\"",
+      "reason": "the probe plays sine waves"
+    }
+  ]
+}

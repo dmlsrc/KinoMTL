@@ -1,0 +1,6 @@
+# Google's base style at a 4-space indent and 100 columns, for every C, C++, Objective-C++ and
+# Metal source. `xcrun clang-format -i FILE` applies it; .clang-format-ignore names the files it
+# leaves alone.
+BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 100

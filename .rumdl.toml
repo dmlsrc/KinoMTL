@@ -1,0 +1,6 @@
+line-length = 100
+respect-gitignore = true
+
+[MD013]
+code-blocks = false
+tables = false

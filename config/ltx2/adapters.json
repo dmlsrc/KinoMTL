@@ -1,0 +1,89 @@
+{
+  "adapters": [
+    {
+      "keyword": "sol25",
+      "title": "the SoL refiner adapter for LTX-2.5",
+      "repo": "dmlsrc/LTX-2.5-Distilled-SoL-Refiner-LoRA",
+      "sizes": [
+        {
+          "size": "4gb",
+          "files": [
+            "sol-h3-ltx25-distilled-4gb-video-only-fp16.safetensors"
+          ]
+        },
+        {
+          "size": "2gb",
+          "files": [
+            "sol-h3-ltx25-distilled-2gb-video-only-fp16.safetensors"
+          ]
+        },
+        {
+          "size": "1gb",
+          "files": [
+            "sol-h3-ltx25-distilled-1gb-video-only-fp16.safetensors"
+          ]
+        }
+      ],
+      "generation": "2.5",
+      "base": "distilled",
+      "draft": "sol25-adapter",
+      "refiner": "sol25-adapter",
+      "refiner_noise": "high"
+    },
+    {
+      "keyword": "lv-2step",
+      "title": "lvladikov's two-step stage-1 adapter",
+      "repo": "lvladikov/LTX-2.5-Stage1-Distill-2step-LoRA",
+      "files": [
+        "ltx25_stage1_distill_2step_rank_64_lora.safetensors",
+        "ltx25_stage1_distill_2step_rank_64_lora_comfyui.safetensors"
+      ],
+      "generation": "2.5",
+      "base": "distilled",
+      "exclude": [
+        "audio",
+        "video_to_audio_attn"
+      ],
+      "stage2_strength": 0.0,
+      "draft": "lv-2step"
+    },
+    {
+      "keyword": "lv-1step",
+      "title": "lvladikov's one-step stage-2 adapter",
+      "repo": "lvladikov/LTX-2.5-Stage1-Distill-2step-LoRA",
+      "files": [
+        "ltx25_stage2_distill_1step_rank_128_lora.safetensors",
+        "ltx25_stage2_distill_1step_rank_128_lora_comfyui.safetensors"
+      ],
+      "generation": "2.5",
+      "base": "distilled",
+      "exclude": [
+        "audio",
+        "video_to_audio_attn"
+      ],
+      "stage1_strength": 0.0,
+      "refiner": "lv-1step",
+      "refiner_noise": "high"
+    },
+    {
+      "keyword": "evoworld",
+      "title": "EvoWorld's adapter",
+      "repo": "Tommy-Bie/EvoWorld",
+      "files": [
+        "weights/evoworld_lora.safetensors"
+      ],
+      "generation": "2.5",
+      "base": "dev-distilled"
+    },
+    {
+      "keyword": "omninft",
+      "title": "OmniNFT's LTX-2.3 adapter",
+      "repo": "zghhui/OmniNFT",
+      "files": [
+        "LTX-2.3-RL-Lora/adapter_model.safetensors"
+      ],
+      "generation": "2.3",
+      "base": "dev"
+    }
+  ]
+}
